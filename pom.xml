@@ -3,14 +3,28 @@
 	<modelVersion>4.0.0</modelVersion>
 
 	<groupId>com.codingame.game</groupId>
-	<artifactId>unleash-the-geek-2019-gold</artifactId>
-	<version>1.0-SNAPSHOT</version>
+	<artifactId>crystal-rush-referee</artifactId>
+	<version>1.0</version>
 
     <properties>
         <gamengine.version>3.8.2</gamengine.version>
         <maven.compiler.source>1.8</maven.compiler.source>
         <maven.compiler.target>1.8</maven.compiler.target>
     </properties>
+
+    <dependencyManagement>
+        <!-- Override the engine's log4j 2.10: it prints a Java 9+ warning to stdout
+             (breaking score parsing in Brutaltester) and is affected by Log4Shell. -->
+        <dependencies>
+            <dependency>
+                <groupId>org.apache.logging.log4j</groupId>
+                <artifactId>log4j-bom</artifactId>
+                <version>2.24.3</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 
     <dependencies>
         <dependency>
@@ -73,6 +87,10 @@
                                 <transformer
                                     implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
                                     <mainClass>com.codingame.gameengine.runner.CommandLineInterface</mainClass>
+                                    <manifestEntries>
+                                        <!-- Lets the engine's old Guice/cglib run on Java 16+ with plain "java -jar" -->
+                                        <Add-Opens>java.base/java.lang</Add-Opens>
+                                    </manifestEntries>
                                 </transformer>
                             </transformers>
                         </configuration>

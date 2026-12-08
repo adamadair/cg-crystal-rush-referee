@@ -6,3 +6,7 @@
 /.settings/
 statement_en.html
 statement_fr.html
+release/
+CLAUDE.md
+dependency-reduced-pom.xml
+.idea/

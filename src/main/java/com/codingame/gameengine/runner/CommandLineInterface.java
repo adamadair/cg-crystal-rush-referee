@@ -29,13 +29,14 @@ public class CommandLineInterface {
 			       .addOption("p2", true, "Required. Player 2 command line.")
 			       .addOption("s", false, "Server mode")
 			       .addOption("l", true, "File output for logs")
-			       .addOption("d", true, "Referee initial data/seed");
+			       .addOption("d", true, "Referee initial data/seed")
+			       .addOption("seed", true, "Game seed (same as -d)");
 
 			CommandLine cmd = new DefaultParser().parse(options, args);
 
 			if (cmd.hasOption("h") || !cmd.hasOption("p1") || !cmd.hasOption("p2")) {
 				new HelpFormatter().printHelp(
-						"-p1 <player1 command line> -p2 <player2 command line> [-s -l <File output for logs> -d <seed>]",
+						"-p1 <player1 command line> -p2 <player2 command line> [-s -l <File output for logs> -d <seed> | -seed <seed>]",
 						options);
 				System.exit(0);
 			}
@@ -46,8 +47,9 @@ public class CommandLineInterface {
 			getGameResult.setAccessible(true);
 			GameResult result = (GameResult) getGameResult.get(runner);
 
-			if (cmd.hasOption("d")) {
-    			runner.setSeed(Long.valueOf(cmd.getOptionValue("d").replaceAll("seed=","")));
+			String seedOption = cmd.hasOption("seed") ? "seed" : cmd.hasOption("d") ? "d" : null;
+			if (seedOption != null) {
+				runner.setSeed(Long.valueOf(cmd.getOptionValue(seedOption).replaceAll("seed=","")));
 			}
 
 			int playerCount = 0;
