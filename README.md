@@ -8,11 +8,11 @@ This is a fork of [fala13/UnleashTheGeek](https://github.com/fala13/UnleashTheGe
 - **Runs on modern Java.** The engine's old Guice library failed on Java 16 and newer. The jar manifest now includes `Add-Opens: java.base/java.lang`, so plain `java -jar` works on newer Java. It has been tested on Java 17, 21 and 24.
 - **Clean stdout.** The bundled log4j 2.10 printed `WARNING: sun.reflect.Reflection.getCallerClass is not supported` to stdout before the scores, which broke score parsing. log4j is now overridden to 2.24.3. That version also fixes the Log4Shell vulnerabilities.
 - **New jar name.** The jar is now `crystal-rush-referee-1.0.jar`. It used to be `unleash-the-geek-2019-gold-1.0-SNAPSHOT.jar`.
-- **Release zip.** `release/crystal-rush-referee-1.0.zip` contains the jar and a ReadMe with usage instructions.
+- **Release zip.** [Release 1.0](https://github.com/adamadair/cg-crystal-rush-referee/releases/tag/1.0) includes `crystal-rush-referee-1.0.zip`, which contains the jar and a ReadMe with usage instructions.
 
 # Compiled
 
-Use `release/crystal-rush-referee-1.0.zip`, which contains the jar and a ReadMe.
+Download `crystal-rush-referee-1.0.zip` from [release 1.0](https://github.com/adamadair/cg-crystal-rush-referee/releases/tag/1.0). It contains the jar and a ReadMe.
 
 # To compile
 
